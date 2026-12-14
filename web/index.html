@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#167c6a">
+  <meta name="description" content="透過照片、影片或攝影機，練習內、外、夾、弓、大、立、腕七個洗手步驟。">
+  <title>WashWell｜洗手練習室</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7h-1c-2 0-3-1-4-2l-5-6a1.5 1.5 0 0 1 2-2l2 2"/></symbol>
+ <symbol id="i-bubbles" viewBox="0 0 24 24"><circle cx="9" cy="14" r="6"/><circle cx="17" cy="6" r="4"/><circle cx="19" cy="18" r="2"/><path d="M6 13a3 3 0 0 1 3-3"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+
+<header class="site-header"><div class="header-inner">
+ <a class="brand" href="/" aria-label="WashWell 首頁"><span class="brand-mark"><svg><use href="#i-drop"/></svg></span><span>WashWell<small>洗手練習室</small></span></a>
+ <nav aria-label="主選單"><a href="#practice" class="nav-active">開始練習</a><a href="#guide">七步驟指南</a></nav>
+ <span class="service-badge"><i></i> 本機練習服務</span>
+</div></header>
+
+<main>
+ <section class="hero">
+  <div><p class="eyebrow"><span></span> A LITTLE PRACTICE, A BETTER HABIT</p>
+  <h1>把每一步，<span>洗得更到位。</span></h1>
+  <p class="hero-description">從「內」到「腕」，一起練習洗手七步驟。<br>選一種方式開始，看看你的每個動作。</p></div>
+  <div class="hero-note"><span class="note-icon"><svg><use href="#i-hand"/></svg><svg class="little-drop"><use href="#i-drop"/></svg></span><p>一雙手，七個小習慣。<br><b>讓練習，看得見。</b></p><span class="note-decoration">✦</span></div>
+ </section>
+
+ <section class="step-guide" id="guide" aria-label="洗手七步驟">
+  <div class="guide-intro"><span class="eyebrow">THE 7 STEPS</span><b>記住這七個字</b></div>
+  <div id="guide-steps" class="guide-steps"></div>
+ </section>
+
+ <section id="practice" class="practice-heading"><div><p class="eyebrow">YOUR PRACTICE SPACE</p><h2>開始你的洗手練習</h2></div><span class="privacy-note"><svg><use href="#i-check"/></svg> 不建立帳號 · 不保存個人測試紀錄</span></section>
+
+ <div class="workspace">
+  <div class="test-column">
+  <section class="test-card" aria-label="洗手偵測">
+   <div class="mode-tabs" role="tablist" aria-label="選擇測試方式">
+    <button id="tab-photo" role="tab" aria-controls="mode-panel" aria-selected="true" data-mode="photo"><svg><use href="#i-image"/></svg>照片測試</button>
+    <button id="tab-video" role="tab" aria-controls="mode-panel" aria-selected="false" data-mode="video" tabindex="-1"><svg><use href="#i-video"/></svg>影片測試</button>
+    <button id="tab-camera" role="tab" aria-controls="mode-panel" aria-selected="false" data-mode="camera" tabindex="-1"><svg><use href="#i-camera"/></svg>即時攝影機</button>
+   </div>
+   <div id="mode-panel" role="tabpanel" aria-labelledby="tab-photo" class="test-content">
+    <div class="panel-heading"><div><h3 id="mode-title">用一張照片，看看現在的動作</h3><p id="mode-description">讓雙手完整入鏡，辨識結果會顯示在右側。</p></div><span class="small-tag" id="mode-tag">單張辨識</span></div>
+    <label id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="選擇照片或拖曳照片至此">
+     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+     <span class="upload-icon"><svg><use href="#i-upload"/></svg></span>
+     <strong id="upload-title">拖曳照片到這裡，或 <span>選擇檔案</span></strong>
+     <span id="upload-help">支援 JPG、PNG、WebP，最大 20 MB</span>
+     <span class="upload-tip">小提醒：光線充足、雙手清楚入鏡，辨識更容易。</span>
+    </label>
+    <div class="camera-intro" id="camera-intro" hidden><span class="upload-icon"><svg><use href="#i-camera"/></svg></span><h3>準備好你的雙手了嗎？</h3><p>允許使用攝影機後，就能即時觀察洗手動作。<br>只擷取畫面送至本機模型服務，不使用麥克風。</p><label class="camera-choice">鏡頭方向 <select id="camera-facing"><option value="environment">後置／預設鏡頭</option><option value="user">前置鏡頭</option></select></label></div>
+    <div class="viewer" id="viewer" hidden>
+      <div class="viewer-top"><span id="file-name">照片預覽</span><span id="live-badge" hidden><i></i> LIVE</span></div>
+      <div class="media-stage" id="media-stage"><img id="photo-preview" alt="上傳照片預覽" hidden><video id="media-video" playsinline muted hidden></video><canvas id="overlay" aria-label="偵測框與動作標籤"></canvas></div>
+      <div class="viewer-bottom"><span id="inference-label">尚未開始辨識</span><label><input type="checkbox" id="show-hands"> 顯示手部／泡泡框</label></div>
+    </div>
+    <div id="job-progress" class="job-progress" hidden><div><span id="job-message">影片處理中…</span><b id="job-percent">0%</b></div><progress id="progress-bar" max="100" value="0"></progress></div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div class="actions"><button id="start-button" class="button primary" disabled><span>開始照片測試</span><svg><use href="#i-arrow"/></svg></button><button id="stop-button" class="button danger" hidden>停止偵測</button><button id="reset-button" class="button secondary" hidden>重新測試</button></div>
+    <p class="mode-footnote" id="mode-footnote">照片測試僅辨識當下動作；想觀察七步驟，試試影片或即時攝影機。</p>
+   </div>
+  </section>
+
+  <section class="auxiliary-section"><div class="section-label"><h3>即時輔助狀態</h3><span>目前畫面</span></div><div class="auxiliary-grid">
+   <div class="aux-card"><span class="aux-icon"><svg><use href="#i-hand"/></svg></span><div><h4>手部</h4><p id="hand-state">等待偵測</p></div><span class="status-dot" id="hand-dot"></span></div>
+   <div class="aux-card"><span class="aux-icon"><svg><use href="#i-drop"/></svg></span><div><h4>水流</h4><p id="water-state">等待偵測</p></div><span class="status-dot" id="water-dot"></span></div>
+   <div class="aux-card"><span class="aux-icon"><svg><use href="#i-bubbles"/></svg></span><div><h4>手上泡泡</h4><p id="bubble-state">等待偵測</p></div><span class="status-dot" id="bubble-dot"></span></div>
+  </div></section>
+  </div>
+
+  <div class="results-column">
+  <aside class="results-card" aria-label="七步驟練習進度">
+   <div class="results-heading"><p class="eyebrow">PRACTICE CHECKLIST</p><h3>你的七步驟紀錄</h3><span id="session-status" class="session-status">等待開始</span></div>
+   <div class="progress-count"><span><b id="step-count">0</b><small>/ 7</small></span><p>已辨識步驟</p></div>
+   <div class="seven-progress"><div id="seven-progress-fill"></div></div>
+   <div id="checklist" class="checklist"></div>
+   <div class="current-action"><span>目前動作</span><strong id="current-step">—</strong><small id="current-confidence">開始測試後顯示</small></div>
+   <p class="results-note" id="results-note">七個步驟都值得練習。依自己的節奏，讓每個動作清楚入鏡。</p>
+  </aside>
+  <section class="process-card" aria-labelledby="process-title">
+   <h3 id="process-title">本次洗手過程</h3>
+   <div class="process-checklist" aria-live="polite" aria-atomic="true">
+    <div class="process-row" id="process-water"><span class="process-icon"><svg><use href="#i-drop"/></svg></span><strong>水流</strong><span class="process-status" id="process-water-status"><svg aria-hidden="true"><use href="#i-check"/></svg><span>尚未出現</span></span></div>
+    <div class="process-row" id="process-bubble"><span class="process-icon"><svg><use href="#i-bubbles"/></svg></span><strong>泡泡</strong><span class="process-status" id="process-bubble-status"><svg aria-hidden="true"><use href="#i-check"/></svg><span>尚未出現</span></span></div>
+   </div>
+  </section>
+  </div>
+ </div>
+
+ <section id="report" class="report-card" hidden><div class="section-label"><div><p class="eyebrow">YOUR PRACTICE RECAP</p><h2>這次練習的小結</h2></div><button id="download-report" class="button secondary">下載測試報告</button></div><p id="report-description"></p><div id="report-steps" class="report-steps"></div><div class="report-footer"><span id="report-meta"></span><button id="download-image" class="text-button" hidden>下載標註照片 ↓</button></div></section>
+
+ <details class="settings"><summary>進階辨識設定 <span>信心門檻</span></summary><div class="settings-grid"><label>七步驟 <output id="steps-output">0.69</output><input id="steps-threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.69"></label><label>手部與泡泡 <output id="hands-output">0.40</output><input id="hands-threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.40"></label><label>水流 <output id="water-output">0.50</output><input id="water-threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.50"></label></div><p>門檻越高，結果越保守。更改設定會清除這次紀錄，請重新開始測試。</p></details>
+
+ <div class="bottom-note"><span>＋</span><p>把這裡當作動作練習的好幫手。辨識到七個步驟代表畫面中曾出現對應動作，<br class="desktop-break">不代表清潔效果或洗手時間已達標。</p></div>
+</main>
+<footer><a class="footer-brand" href="/">WashWell <span>洗手練習室</span></a><span>把小習慣，練成日常。</span></footer>
+</body></html>
